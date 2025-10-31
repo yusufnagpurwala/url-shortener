@@ -22,6 +22,7 @@ export default function HomePage() {
   const [urls, setUrls] = useState([]);
   const [alert, setAlert] = useState({ open: false, type: "success", message: "" });
   const [loading, setLoading] = useState(true);
+  const userName = localStorage.getItem('user');
 
   useEffect(() => {
     const fetchUrls = async () => {
@@ -49,6 +50,9 @@ export default function HomePage() {
   return (
     <Container sx={{ mt: 6 }}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={4}>
+        <Typography variant="h4" fontWeight="bold">
+          Hello, {userName}
+        </Typography>
         <Typography variant="h4" fontWeight="bold">
           Your Shortened URLs
         </Typography>

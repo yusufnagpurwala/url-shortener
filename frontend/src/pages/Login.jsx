@@ -25,6 +25,7 @@ export default function Login() {
       if (data.token) {
         console.log(data.token);
         localStorage.setItem("token", data.token);
+        localStorage.setItem("user", data.user.name);
         navigate('/');
       } else {
         console.log(data.message);
